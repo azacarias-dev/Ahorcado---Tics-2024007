@@ -1,0 +1,215 @@
+/* Estilos Globales y Contenedor */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: black;
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.contenedor-principal {
+    background-color: gray;
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+.area-juego {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .area-juego {
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: flex-start;
+    }
+}
+
+/* Estilos de la Palabra */
+.palabra-secreta {
+    font-size: 2.5em;
+    font-weight: bold;
+    letter-spacing: 15px;
+    margin-bottom: 20px;
+    word-break: break-all;
+}
+
+.teclado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px;
+    max-width: 500px;
+}
+
+.teclado button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    width: 40px; /* Tamaño fijo para que sean uniformes */
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.teclado button:hover:not(:disabled) {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.teclado button:disabled {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.mensaje {
+    margin: 20px 0;
+    font-weight: bold;
+    min-height: 1.5em;
+}
+
+.mensaje.ganador { color: green; font-size: 1.2em; }
+.mensaje.perdedor { color: darkred; font-size: 1.2em; }
+
+
+.dibujo {
+    width: 200px;
+    height: 300px;
+    position: relative;
+    margin: 0 auto;
+}
+
+/* Ocultar las partes del cuerpo por defecto */
+.parte {
+    display: none;
+    background-color: black;
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* Estructura de la Horca */
+.horca {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+.horca::before { /* Base inferior */
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 10%;
+    width: 80%;
+    height: 10px;
+    background-color: #964B00;
+}
+.horca::after { /* Poste vertical */
+    content: '';
+    position: absolute;
+    bottom: 10px;
+    left: 35px;
+    width: 8px;
+    height: 250px;
+    background-color: #964B00;
+}
+.horca > div:nth-child(1) { /* Poste superior */
+    position: absolute;
+    top: 0;
+    left: 35px;
+    width: 100px;
+    height: 8px;
+    background-color: #964B00;
+}
+.horca > div:nth-child(2) { /* Cuerda */
+    position: absolute;
+    top: 0;
+    left: 130px;
+    width: 4px;
+    height: 30px;
+    background-color: #964B00;
+}
+
+/* Definición de Partes del Cuerpo (Intentos 1-6) */
+
+/* Intento 1: Cabeza */
+#cabeza {
+    width: 40px;
+    height: 40px;
+    top: 30px;
+    left: 112px;
+    border: 4px solid black;
+    background-color: transparent;
+}
+
+/* Intento 2: Torso */
+#torso {
+    width: 4px;
+    height: 80px;
+    top: 74px;
+    left: 130px;
+}
+
+/* Intento 3: Pierna 1 (Pie 1) */
+#pierna1 {
+    width: 4px;
+    height: 50px;
+    top: 154px;
+    left: 130px;
+    transform: rotate(45deg);
+    transform-origin: top;
+}
+
+/* Intento 4: Pierna 2 (Pie 2) */
+#pierna2 {
+    width: 4px;
+    height: 50px;
+    top: 154px;
+    left: 130px;
+    transform: rotate(-45deg);
+    transform-origin: top;
+}
+
+/* Intento 5: Brazo 1 */
+#brazo1 {
+    width: 4px;
+    height: 40px;
+    top: 78px;
+    left: 130px;
+    transform: rotate(45deg);
+    transform-origin: top;
+}
+
+/* Intento 6: Brazo 2 */
+#brazo2 {
+    width: 4px;
+    height: 40px;
+    top: 78px;
+    left: 130px;
+    transform: rotate(-45deg);
+    transform-origin: top;
+}

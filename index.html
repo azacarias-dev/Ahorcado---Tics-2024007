@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcado - 2024007</title>
+    <script src="logica.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <h1>Bienvenido a mi ahorcado</h1>
+        
+        <div class="area-juego">
+            
+            <div id="dibujo-ahorcado" class="dibujo">
+                <div class="horca"></div>
+                <div id="cabeza" class="parte"></div>
+                <div id="torso" class="parte"></div>
+                <div id="pierna1" class="parte"></div>
+                <div id="pierna2" class="parte"></div>
+                <div id="brazo1" class="parte"></div>
+                <div id="brazo2" class="parte"></div>
+            </div>
+
+            <div class="info-juego">
+                <div id="palabra-secreta" class="palabra-secreta"></div>
+                <p>Intentos fallidos: <span id="intentos-actuales">0</span> / 7</p>
+                <div id="mensaje" class="mensaje">¡Adivina la palabra!</div>
+                <div id="botones-letras" class="teclado">
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
